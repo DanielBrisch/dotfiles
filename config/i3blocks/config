@@ -28,6 +28,14 @@ command=/usr/share/i3blocks/$BLOCK_NAME
 separator_block_width=15
 markup=none
 
+# Claude Code usage: 5-hour window and weekly limit
+# Run `claude-statusbar detail` for absolute reset times.
+[claude]
+command=$HOME/.local/bin/claude-statusbar render --format i3blocks --markup pango --icon-size x-large
+markup=pango
+interval=10
+signal=12
+
 # Volume indicator
 #
 # The first parameter sets the step (and units to display)
