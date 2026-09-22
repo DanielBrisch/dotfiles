@@ -1,0 +1,28 @@
+#!/bin/bash
+
+TRAY='[class="^stalonetray$"]'
+
+tray_state() {
+    case $(i3-msg -t get_tree | jq -r '.nodes[] | select(any(.. | objects; .window_properties?.class == "stalonetray")) | .name') in
+        "") echo none ;;
+        __i3) echo hidden ;;
+        *) echo shown ;;
+    esac
+}
+
+show_tray() {
+    local x y width tray_width
+    read -r x y width < <(i3-msg -t get_workspaces | jq -r '.[] | select(.focused) | "\(.rect.x) \(.rect.y) \(.rect.width)"')
+    tray_width=$(i3-msg -t get_tree | jq '[.. | objects | select(.type == "floating_con" and any(.nodes[]?; .window_properties?.class == "stalonetray")) | .rect.width][0]')
+    i3-msg -q "$TRAY scratchpad show, sticky enable, move position $((x + width - tray_width)) px $y px"
+}
+
+if [ "$BLOCK_BUTTON" = 1 ]; then
+    case $(tray_state) in
+        hidden) show_tray ;;
+        shown) i3-msg -q "$TRAY move scratchpad" ;;
+        none) i3-msg -q "exec --no-startup-id stalonetray -c ~/.config/i3/stalonetrayrc" ;;
+    esac
+fi
+
+[ "$(tray_state)" = shown ] && echo "▴" || echo "▾"

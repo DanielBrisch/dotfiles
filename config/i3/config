@@ -2,6 +2,7 @@ font pango:monospace 8
 
 set $mod Mod4
 
+exec --no-startup-id stalonetray -c ~/.config/i3/stalonetrayrc
 exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id nm-applet
 exec --no-startup-id blueman-applet
@@ -13,6 +14,7 @@ exec --no-startup-id copyq
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 
 floating_modifier $mod
+floating_minimum_size 75 x 20
 tiling_drag modifier titlebar
 
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -158,6 +160,7 @@ client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
 client.background       #FFFFFF
 
 for_window [class=".*"] border pixel 2
+for_window [class="^stalonetray$"] floating enable, border none, move scratchpad
 gaps inner 15
 smart_gaps off
 smart_borders on
@@ -186,7 +189,7 @@ bar {
     }
     status_command i3blocks
     position top
-    tray_output primary
+    tray_output none
 }
 
 include ~/.config/i3/local.conf

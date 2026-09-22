@@ -43,7 +43,8 @@ go test ./...
 
 `i3`, `i3blocks`, `rofi`, `picom`, `kitty`, `feh`, `xss-lock`, `i3lock`,
 `imagemagick`, `flameshot`, `copyq`, `brightnessctl`, `redshift`, `dex`,
-`jq` (usado pelo `swap.sh`) e a toolchain do `go` para compilar o `i3grid`.
+`stalonetray`, `jq` (usado pelo `swap.sh`) e a toolchain do `go` para compilar
+o `i3grid`.
 
 Opcional: `i3lock-color` em `~/.local/bin/i3lock-color` — sem ele o `lock.sh`
 cai no `i3lock` normal.
