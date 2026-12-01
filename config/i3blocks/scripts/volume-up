@@ -1,0 +1,11 @@
+#!/bin/bash
+
+STEP=${1:-5}
+CUR=$(/usr/bin/pactl get-sink-volume @DEFAULT_SINK@ | grep -oP '\d+(?=%)' | head -1)
+NEW=$((CUR + STEP))
+
+if [ "$NEW" -gt 100 ]; then
+    NEW=100
+fi
+
+/usr/bin/pactl set-sink-volume @DEFAULT_SINK@ "${NEW}%"

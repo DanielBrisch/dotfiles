@@ -1,0 +1,10 @@
+#!/bin/bash
+
+read -r _ USER1 NICE1 SYSTEM1 IDLE1 IOWAIT1 _ < /proc/stat
+sleep 1
+read -r _ USER2 NICE2 SYSTEM2 IDLE2 IOWAIT2 _ < /proc/stat
+
+BUSY=$(( (USER2 + NICE2 + SYSTEM2) - (USER1 + NICE1 + SYSTEM1) ))
+TOTAL=$(( BUSY + (IDLE2 + IOWAIT2) - (IDLE1 + IOWAIT1) ))
+
+echo "$(( 100 * BUSY / TOTAL ))%"

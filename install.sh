@@ -18,7 +18,7 @@ link() {
     echo "link:    $dst -> $src"
 }
 
-for item in i3 i3blocks kitty rofi picom.conf; do
+for item in i3 i3blocks kitty rofi wireplumber picom.conf; do
     link "$item"
 done
 

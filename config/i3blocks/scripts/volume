@@ -1,9 +1,9 @@
 #!/bin/bash
 
 case $BLOCK_BUTTON in
-    1) pavucontrol & ;;
+    1) kitty --class pulsemixer -e ~/.config/i3blocks/scripts/pulsemixer-100 & ;;
     3) /usr/bin/pactl set-sink-mute @DEFAULT_SINK@ toggle ;;
-    4) /usr/bin/pactl set-sink-volume @DEFAULT_SINK@ +5% ;;
+    4) ~/.config/i3blocks/scripts/volume-up 5 ;;
     5) /usr/bin/pactl set-sink-volume @DEFAULT_SINK@ -5% ;;
 esac
 

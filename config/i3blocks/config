@@ -42,8 +42,7 @@ signal=12
 # The second parameter overrides the mixer selection
 # See the script for details.
 [volume]
-command=~/.config/i3blocks/scripts/volume
-label=🔊 
+command=echo "vol $(~/.config/i3blocks/scripts/volume)"
 interval=once
 signal=10
 
@@ -52,17 +51,24 @@ signal=10
 # The script may be called with -w and -c switches to specify thresholds,
 # see the script for details.
 [cpu_usage]
-label=CPU
+command=echo "cpu $(~/.config/i3blocks/scripts/cpu)"
 interval=10
-min_width=CPU: 100.00%
 #separator=false
 
+[memory]
+command=echo "ram $(LC_ALL=C free -h --si | awk '/^Mem:/ {print $3 "/" $2}')"
+interval=10
+
+[disk]
+command=echo "hd $(df -h --output=used,size / | awk 'NR==2 {print $1 "/" $2}')"
+interval=60
+
 [temperature]
+command=echo "temp $(/usr/share/i3blocks/temperature | head -1)"
 interval=10
 
 [keyboard]
-command=~/.config/i3blocks/scripts/keyboard
-label=KB
+command=echo "kb $(~/.config/i3blocks/scripts/keyboard)"
 interval=once
 signal=11
 
@@ -73,8 +79,7 @@ signal=11
 #
 # The battery instance defaults to 0.
 [battery]
-command=~/.config/i3blocks/scripts/battery
-label=BAT
+command=echo "bat $(~/.config/i3blocks/scripts/battery | head -1)"
 #label=⚡
 #instance=1
 interval=30
@@ -82,7 +87,7 @@ interval=30
 # Date Time
 #
 [time]
-command=date '+%Y-%m-%d %H:%M'
+command=date '+%a %d/%m %H:%M'
 interval=30
 
 [tray]
