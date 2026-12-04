@@ -48,3 +48,41 @@ o `i3grid`.
 
 Opcional: `i3lock-color` em `~/.local/bin/i3lock-color` — sem ele o `lock.sh`
 cai no `i3lock` normal.
+
+## Claude Code
+
+`claude/` guarda a configuração do Claude Code, sem credencial nenhuma. Não é
+ligado pelo `install.sh`; copie o que precisar para `~/.claude`:
+
+```sh
+mkdir -p ~/.claude
+cp -R claude/CLAUDE.md claude/RTK.md claude/PR.md claude/settings.json claude/agents claude/hooks ~/.claude/
+```
+
+| arquivo | serve para |
+| --- | --- |
+| `CLAUDE.md`, `RTK.md`, `PR.md` | regras globais |
+| `settings.json` | permissões, hooks, env, modelo, plugins e marketplaces |
+| `agents/` | subagentes |
+| `hooks/kitty-title.sh` | título da aba do kitty com estado e tokens |
+| `mcp.json` | servidores MCP com `${VARIAVEL}` no lugar dos valores |
+
+Os plugins são instalados pelo próprio Claude a partir de `enabledPlugins`.
+
+MCPs, com as variáveis exportadas no shell:
+
+```sh
+export ATLASSIAN_SITE_NAME=... ATLASSIAN_USER_EMAIL=... ATLASSIAN_API_TOKEN=... GRAFANA_URL=...
+for nome in jira confluence bitbucket datadog grafana; do
+  claude mcp add-json --scope user "$nome" "$(jq -c ".mcpServers.$nome" claude/mcp.json | envsubst)"
+done
+```
+
+`datadog` e `grafana` autenticam por OAuth em `/mcp`.
+
+Fora do repo: skills (`design-taste-frontend`, `find-skills`, `graphify`,
+`grilling`, `handoff`, `improve-codebase-architecture`, `oceanz-pet`, `tdd`,
+`teach`, `vercel-react-best-practices`), memórias e `settings.local.json`.
+
+Dependências dos hooks: `rtk`, `jq`, `python3`, `npx`, `notify-send`, `kitty`
+e `claude-statusbar` em `~/.local/bin`.
